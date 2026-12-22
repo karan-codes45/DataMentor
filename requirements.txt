@@ -1,0 +1,7 @@
+streamlit==1.68.0
+pypdf
+faiss-cpu
+sentence-transformers
+numpy
+google-genai
+python-dotenv

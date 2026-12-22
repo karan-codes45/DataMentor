@@ -1,0 +1,282 @@
+[
+  {
+    "question": "What are the steps of the data analysis lifecycle?",
+    "pages": [
+      6
+    ],
+    "keyword": "lifecycle",
+    "type": "factual"
+  },
+  {
+    "question": "What are the golden rules of data analysis?",
+    "pages": [
+      6
+    ],
+    "keyword": "Never edit raw data",
+    "type": "factual"
+  },
+  {
+    "question": "How should I structure a standard data analysis project folder?",
+    "pages": [
+      6
+    ],
+    "keyword": "data/raw",
+    "type": "factual"
+  },
+  {
+    "question": "How do I log how many rows each cleaning step drops?",
+    "pages": [
+      6,
+      7
+    ],
+    "keyword": "rows_before",
+    "type": "how-to"
+  },
+  {
+    "question": "How do I read a CSV file when I don't know its encoding?",
+    "pages": [
+      8
+    ],
+    "keyword": "utf-8-sig",
+    "type": "how-to"
+  },
+  {
+    "question": "How do I stop IDs from losing their leading zeros when loading data?",
+    "pages": [
+      8
+    ],
+    "keyword": "leading zeros",
+    "type": "how-to"
+  },
+  {
+    "question": "How do I read a very large CSV file that does not fit in memory?",
+    "pages": [
+      8,
+      9
+    ],
+    "keyword": "chunksize",
+    "type": "how-to"
+  },
+  {
+    "question": "How do I convert Excel serial date numbers into real dates?",
+    "pages": [
+      8,
+      21
+    ],
+    "keyword": "1899-12-30",
+    "type": "how-to"
+  },
+  {
+    "question": "How do I extract tables from a PDF into pandas?",
+    "pages": [
+      9
+    ],
+    "keyword": "pdfplumber",
+    "type": "how-to"
+  },
+  {
+    "question": "What does a skew above 1 mean in a data profile?",
+    "pages": [
+      10
+    ],
+    "keyword": "skew",
+    "type": "factual"
+  },
+  {
+    "question": "What should a data dictionary contain?",
+    "pages": [
+      10
+    ],
+    "keyword": "data dictionary",
+    "type": "factual"
+  },
+  {
+    "question": "What are the different types of missing data?",
+    "pages": [
+      15
+    ],
+    "keyword": "MNAR",
+    "type": "factual"
+  },
+  {
+    "question": "Should I fill a skewed numeric column with the mean or the median?",
+    "pages": [
+      15
+    ],
+    "keyword": "median",
+    "type": "factual"
+  },
+  {
+    "question": "Why should imputers be fitted on the training set only?",
+    "pages": [
+      16,
+      37
+    ],
+    "keyword": "TRAIN",
+    "type": "factual"
+  },
+  {
+    "question": "How do I fix typos in city names using fuzzy matching?",
+    "pages": [
+      17
+    ],
+    "keyword": "rapidfuzz",
+    "type": "how-to"
+  },
+  {
+    "question": "Which methods can I use to detect outliers?",
+    "pages": [
+      18
+    ],
+    "keyword": "Isolation Forest",
+    "type": "factual"
+  },
+  {
+    "question": "When should outliers be kept instead of removed?",
+    "pages": [
+      18
+    ],
+    "keyword": "big B2B order",
+    "type": "factual"
+  },
+  {
+    "question": "How do I clean text by removing HTML tags and URLs?",
+    "pages": [
+      19
+    ],
+    "keyword": "clean_text",
+    "type": "how-to"
+  },
+  {
+    "question": "How do I compute the Indian fiscal year from a date in pandas?",
+    "pages": [
+      21
+    ],
+    "keyword": "fiscal_year",
+    "type": "how-to"
+  },
+  {
+    "question": "How do I build RFM customer segments?",
+    "pages": [
+      25
+    ],
+    "keyword": "RFM",
+    "type": "how-to"
+  },
+  {
+    "question": "Which statistical test should I use to compare two groups when the data is not normal?",
+    "pages": [
+      28
+    ],
+    "keyword": "Mann-Whitney",
+    "type": "factual"
+  },
+  {
+    "question": "What does a p-value below 0.05 actually tell me?",
+    "pages": [
+      28
+    ],
+    "keyword": "p-value",
+    "type": "factual"
+  },
+  {
+    "question": "Why do rows increase after a merge in pandas?",
+    "pages": [
+      30
+    ],
+    "keyword": "Row explosion",
+    "type": "factual"
+  },
+  {
+    "question": "How do I get the top N rows per group in SQL?",
+    "pages": [
+      32
+    ],
+    "keyword": "DENSE_RANK",
+    "type": "how-to"
+  },
+  {
+    "question": "How do I calculate year over year growth in DAX?",
+    "pages": [
+      34
+    ],
+    "keyword": "YoY",
+    "type": "how-to"
+  },
+  {
+    "question": "What is the formula for customer lifetime value?",
+    "pages": [
+      35
+    ],
+    "keyword": "ARPU",
+    "type": "numeric"
+  },
+  {
+    "question": "What is the correct order of operations when preparing data for machine learning?",
+    "pages": [
+      37
+    ],
+    "keyword": "Correct order of operations",
+    "type": "factual"
+  },
+  {
+    "question": "Which metrics should I use to evaluate ranking and retrieval?",
+    "pages": [
+      37
+    ],
+    "keyword": "MRR",
+    "type": "factual"
+  },
+  {
+    "question": "What problems should I look for in a text corpus before building RAG?",
+    "pages": [
+      40
+    ],
+    "keyword": "Problems to look for",
+    "type": "factual"
+  },
+  {
+    "question": "How many test questions should I create to evaluate a RAG system?",
+    "pages": [
+      40
+    ],
+    "keyword": "50-100",
+    "type": "numeric"
+  },
+  {
+    "question": "What is the capital of France?",
+    "pages": [],
+    "keyword": "",
+    "type": "unanswerable"
+  },
+  {
+    "question": "How do I deploy a Django app on AWS?",
+    "pages": [],
+    "keyword": "",
+    "type": "unanswerable"
+  },
+  {
+    "question": "What are the latest repo rate changes announced by the RBI?",
+    "pages": [],
+    "keyword": "",
+    "type": "unanswerable"
+  },
+  {
+    "question": "How do I train a transformer model from scratch in PyTorch?",
+    "pages": [],
+    "keyword": "",
+    "type": "unanswerable"
+  },
+  {
+    "question": "Explain how Kubernetes pods work.",
+    "pages": [],
+    "keyword": "",
+    "type": "unanswerable"
+  },
+  {
+    "question": "What is the price of a Power BI Pro license?",
+    "pages": [],
+    "keyword": "",
+    "type": "unanswerable"
+  }
+]
