@@ -4,6 +4,7 @@
 # ---------------------------------------------------------
 import re
 import json
+import time
 import numpy as np
 import faiss
 from sentence_transformers import SentenceTransformer
@@ -117,6 +118,45 @@ def clean_answer(text):
     return text
 
 
+# ---------------- Gemini call: retry + fallback models ----------------
+class AIServiceError(Exception):
+    """Gemini se jawab nahi mil paya. busy=True matlab server overloaded/rate-limited tha."""
+    def __init__(self, message, busy):
+        super().__init__(message)
+        self.busy = busy
+
+
+_BUSY_WORDS = ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED", "overloaded", "high demand", "500",
+               "INTERNAL", "504", "DEADLINE_EXCEEDED")
+_AUTH_WORDS = ("API key not valid", "API_KEY_INVALID", "PERMISSION_DENIED", "UNAUTHENTICATED", "401", "403")
+
+
+def generate_with_retry(client, Prompt):
+    models = [GEMINI_MODEL] + [m for m in GEMINI_FALLBACK_MODELS if m != GEMINI_MODEL]
+    busy_seen = False
+
+    for m_index, model_name in enumerate(models):
+        attempts = 3 if m_index == 0 else 1          # primary model ko 3 baar, backups ko 1 baar
+        for attempt in range(attempts):
+            try:
+                return client.models.generate_content(model=model_name, contents=Prompt)
+            except Exception as e:
+                msg = str(e)
+                print(f"[DataMentor] Gemini error on {model_name} (attempt {attempt + 1}): {msg[:300]}")  # sirf logs me
+
+                if any(w in msg for w in _AUTH_WORDS):          # key galat hai -> retry bekaar
+                    raise AIServiceError(msg, busy=False)
+
+                if any(w in msg for w in _BUSY_WORDS):
+                    busy_seen = True
+                    if attempt < attempts - 1:
+                        time.sleep(1.5 * (attempt + 1))         # 1.5s, phir 3s
+                        continue
+                break                                           # is model pe aur koshish nahi, agla model
+
+    raise AIServiceError("All Gemini models failed", busy=busy_seen)
+
+
 # ---------------- Ask (poora flow) ----------------
 def ask(User_Q, History, Api_key):
     results = retrieve(User_Q)
@@ -128,10 +168,7 @@ def ask(User_Q, History, Api_key):
     Prompt = build_prompt(User_Q, results, History, grounded)
 
     client = genai.Client(api_key=Api_key)
-    Response = client.models.generate_content(
-        model=GEMINI_MODEL,
-        contents=Prompt
-    )
+    Response = generate_with_retry(client, Prompt)
 
     try:
         answer = clean_answer(Response.text)

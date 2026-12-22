@@ -436,7 +436,11 @@ if User_Q:
             result = ask(User_Q, st.session_state.History, Api_key)
         except Exception as e:
             ph.empty()
-            notice("Something went wrong", html.escape(str(e)))
+            if getattr(e, "busy", False):
+                notice("The AI service is busy", "Demand is high right now. Please try again in a moment.", "⏳")
+            else:
+                notice("Something went wrong", "We couldn't generate an answer. Please try again.", "⚠️")
+            st.button("🔄  Try again", key="retry", on_click=set_pending, args=(User_Q,))
             st.stop()
         ph.empty()
         st.write_stream(typewriter(result["answer"]))

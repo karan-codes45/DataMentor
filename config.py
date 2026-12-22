@@ -17,3 +17,4 @@ Strong_score = 0.40    # NAYA: top match isse upar ho to jawab notes ke hisab se
 
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"   # same model jo tumne use kiya
 GEMINI_MODEL = "gemini-3.8-flash"                        # same model name jo tumhare notebook me hai
+GEMINI_FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-flash-latest"]   # primary model busy ho to ye try honge
