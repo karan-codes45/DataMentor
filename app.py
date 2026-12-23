@@ -363,7 +363,7 @@ with st.sidebar:
         )
         st.markdown(f'<div class="recent">{items}</div>', unsafe_allow_html=True)
 
-    stats = get_stats()
+    stats = get_stats(None)
     rated = stats["up"] + stats["down"]
     helpful = f"{round(100 * stats['up'] / rated)}%" if rated else "–"
     st.markdown('<div class="side-title">Usage</div>', unsafe_allow_html=True)
