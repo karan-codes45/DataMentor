@@ -7,7 +7,7 @@ well, the answer is built from it; when the match is weak, the model answers fro
 ### 🔗 [Live demo: datamentor45.streamlit.app](https://datamentor45.streamlit.app/)
 
 > The app sleeps after a period of inactivity. If you see a "wake up" page, click the button and wait a few seconds.
-> The demo allows 30 questions per session.
+> Guests can ask 5 questions per session; logged-in users can ask 30.
 
 <p align="center">
   <img src="docs/screenshots/01-home.png" alt="DataMentor home screen" width="800">
@@ -68,7 +68,10 @@ against the page text) and 6 unanswerable. A hit means a retrieved chunk came fr
 pip install -r requirements.txt
 # put your PDF in data/, then build the index (a pre-built index is already in vectorstore/)
 python ingest.py
-# add your key to a .env file:  GEMINI_API_KEY=your_key
+# add these to a .env file (or Streamlit Cloud secrets):
+#   GEMINI_API_KEY=your_key
+#   APP_USERNAME=choose_a_username
+#   APP_PASSWORD=choose_a_strong_password
 python -m streamlit run app.py
 ```
 Evaluation: `python eval.py` (current index) and `python experiment.py` (chunk size and cleaning comparison).
@@ -77,6 +80,7 @@ Evaluation: `python eval.py` (current index) and `python experiment.py` (chunk s
 | File | Purpose |
 |---|---|
 | `app.py` | Streamlit chat UI |
+| `auth.py` | login screen (one shared username and password, or continue as guest) |
 | `rag.py` | retrieval, prompt modes, Gemini calls with retry and fallback |
 | `ingest.py` / `prep.py` | PDF cleaning, chunking, embedding, FAISS index |
 | `config.py` | chunk size, overlap, top-k, thresholds, model names |

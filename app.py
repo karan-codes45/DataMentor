@@ -23,6 +23,7 @@ except ImportError:
     pass
 
 MAX_QUESTIONS = 30   # ek browser session me max sawaal (public demo me API quota bachane ke liye)
+GUEST_QUESTIONS = 5  # guest ke liye kam limit
 
 
 def get_api_key():
@@ -269,6 +270,12 @@ def notice(title, body, icon="⚠️"):
     )
 
 
+# ---------------- Login ----------------
+from auth import require_login, logout
+
+require_login()
+question_limit = GUEST_QUESTIONS if st.session_state.get("is_guest") else MAX_QUESTIONS
+
 # ---------------- Startup checks ----------------
 if not Api_key:
     notice(
@@ -339,6 +346,8 @@ with st.sidebar:
     if st.button("＋  New chat", key="new_chat", use_container_width=True):
         st.session_state.History = []
         st.rerun()
+
+    st.button("🚪  Log out", key="logout", on_click=logout, use_container_width=True)
 
     st.markdown('<div class="side-title">Quick topics</div>', unsafe_allow_html=True)
     for i, (icon, label, q) in enumerate(TOPICS):
@@ -417,10 +426,11 @@ for i, msg in enumerate(st.session_state.History):
             b2.button("👎", key=f"down_{i}", on_click=give_feedback, args=(msg["log_id"], -1))
 
 # ---------------- New question ----------------
-if User_Q and st.session_state.asked >= MAX_QUESTIONS:
+if User_Q and st.session_state.asked >= question_limit:
     notice(
         "Demo limit reached",
-        f"This demo allows {MAX_QUESTIONS} questions per session. Please come back later.",
+        f"You can ask {question_limit} questions per session. "
+        + ("Log out and log in to ask more." if st.session_state.get("is_guest") else "Please come back later."),
         "⏳",
     )
     st.stop()
