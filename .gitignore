@@ -5,7 +5,7 @@
 # local files
 __pycache__/
 *.pyc
-chat_logs.db
+*.db
 
 # source PDFs (index vectorstore/ ko commit karna hai taaki deploy pe ingest na chalani pade)
 data/*.pdf
